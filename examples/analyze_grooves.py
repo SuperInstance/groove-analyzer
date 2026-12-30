@@ -6,9 +6,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from groove_analyzer.genres import generate_all_genre_examples, GENRE_PROFILES
+from groove_analyzer.deadband_groove import (
+    build_funnel,
+    fit_deadband,
+    prove_groove_is_deadband,
+)
+from groove_analyzer.genres import GENRE_PROFILES, generate_all_genre_examples
 from groove_analyzer.microtiming import extract_microtiming
-from groove_analyzer.deadband_groove import fit_deadband, build_funnel, prove_groove_is_deadband
 from groove_analyzer.visualize import plot_deadband_funnel, plot_groove_comparison
 
 

@@ -12,7 +12,6 @@ import math
 import random
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional
 
 import mido
 
@@ -61,7 +60,7 @@ class GenreProfile:  # pylint: disable=too-many-instance-attributes
         )
 
 
-GENRE_PROFILES: Dict[str, GenreProfile] = {
+GENRE_PROFILES: dict[str, GenreProfile] = {
     "Jazz": GenreProfile(
         name="Jazz",
         epsilon_ms=40.0,
@@ -174,7 +173,7 @@ def _swing_beat(beat: float, swing: float, bpm: float) -> float:
     return beat + delay_beats
 
 
-def _default_parts(genre: str) -> Dict[str, List[int]]:
+def _default_parts(genre: str) -> dict[str, list[int]]:
     """Return default drum pattern for a genre."""
     if genre == "Jazz":
         return {
@@ -214,7 +213,7 @@ def _build_meta_track(profile: GenreProfile) -> mido.MidiTrack:
 
 def _build_instrument_track(  # pylint: disable=too-many-locals
     inst_name: str,
-    hits: List[int],
+    hits: list[int],
     bars: int,
     profile: GenreProfile,
     tpb: int,
@@ -256,7 +255,7 @@ def _build_instrument_track(  # pylint: disable=too-many-locals
             offset_beats = offset_ms / (60_000.0 / profile.bpm)
             beat_final = beat_swing + offset_beats
 
-            target_tick = int(round(beat_final * tpb))
+            target_tick = round(beat_final * tpb)
             # Clamp target to be at least 0 (MIDI cannot go backwards)
             target_tick = max(target_tick, 0)
             delta = max(target_tick - prev_tick, 0)
@@ -296,9 +295,9 @@ def _build_instrument_track(  # pylint: disable=too-many-locals
 def synthesize_groove(
     genre: str,
     bars: int = 4,
-    parts: Optional[Dict[str, List[int]]] = None,
-    seed: Optional[int] = None,
-    output_path: Optional[Path | str] = None,
+    parts: dict[str, list[int]] | None = None,
+    seed: int | None = None,
+    output_path: Path | str | None = None,
 ) -> mido.MidiFile:
     """Generate a synthetic MIDI groove for a genre.
 
@@ -356,11 +355,11 @@ def generate_all_genre_examples(
     output_dir: Path | str,
     bars: int = 4,
     seed: int = 42,
-) -> List[Path]:
+) -> list[Path]:
     """Generate one example MIDI file per genre."""
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    paths: List[Path] = []
+    paths: list[Path] = []
     for genre in GENRE_PROFILES:
         path = out / f"{genre.lower().replace('-', '_')}_groove.mid"
         synthesize_groove(genre, bars=bars, seed=seed, output_path=path)

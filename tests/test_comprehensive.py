@@ -6,26 +6,25 @@ from pathlib import Path
 
 import mido
 import pytest
-from hypothesis import given, settings, HealthCheck
+from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from groove_analyzer.exceptions import GrooveAnalysisError, InvalidGrooveError
-from groove_analyzer.microtiming import (
-    TimingClass,
-    extract_microtiming,
-    _snap_to_grid,
-    _classify_deviation,
-)
 from groove_analyzer.deadband_groove import (
-    fit_deadband,
     build_funnel,
+    fit_deadband,
     prove_groove_is_deadband,
 )
+from groove_analyzer.exceptions import GrooveAnalysisError, InvalidGrooveError
 from groove_analyzer.genres import (
     GENRE_PROFILES,
     synthesize_groove,
 )
-
+from groove_analyzer.microtiming import (
+    TimingClass,
+    _classify_deviation,
+    _snap_to_grid,
+    extract_microtiming,
+)
 
 # ---------------------------------------------------------------------------
 # Helpers

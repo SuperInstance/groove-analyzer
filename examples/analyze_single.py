@@ -12,8 +12,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from groove_analyzer.microtiming import extract_microtiming
 from groove_analyzer.deadband_groove import fit_deadband, prove_groove_is_deadband
+from groove_analyzer.microtiming import extract_microtiming
 
 
 def main() -> int:

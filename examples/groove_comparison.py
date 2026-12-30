@@ -15,12 +15,12 @@ import tempfile
 from pathlib import Path
 
 from groove_analyzer import (
-    synthesize_groove,
+    GENRE_PROFILES,
+    build_funnel,
     extract_microtiming,
     fit_deadband,
-    build_funnel,
     prove_groove_is_deadband,
-    GENRE_PROFILES,
+    synthesize_groove,
 )
 
 print("GROOVE COMPARISON: DEADBAND FUNNELS ACROSS GENRES")

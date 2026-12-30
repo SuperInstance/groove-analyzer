@@ -15,10 +15,10 @@ import tempfile
 from pathlib import Path
 
 from groove_analyzer import (
-    synthesize_groove,
+    TimingClass,
     extract_microtiming,
     fit_deadband,
-    TimingClass,
+    synthesize_groove,
 )
 
 genres_to_test = ["Jazz", "Funk", "Hip-hop", "EDM", "Latin"]

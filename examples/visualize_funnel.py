@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")  # non-interactive backend
 
 from groove_analyzer.microtiming import extract_microtiming
