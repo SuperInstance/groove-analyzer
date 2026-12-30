@@ -15,11 +15,11 @@ import tempfile
 from pathlib import Path
 
 from groove_analyzer import (
-    synthesize_groove,
+    build_funnel,
     extract_microtiming,
     fit_deadband,
-    build_funnel,
     prove_groove_is_deadband,
+    synthesize_groove,
 )
 
 # --- Synthesize a Funk groove ---

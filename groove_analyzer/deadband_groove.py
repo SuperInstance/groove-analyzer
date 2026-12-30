@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
 
 from .microtiming import GrooveTiming
 
@@ -25,7 +24,7 @@ class DeadbandFit:
     delta_ms: float            # anomaly threshold in ms
     coverage: float            # fraction of onsets inside epsilon
     anomaly_rate: float        # fraction of onsets exceeding delta
-    genre_match: Optional[str]  # closest genre profile
+    genre_match: str | None  # closest genre profile
     confidence: float          # how well epsilon explains the data (0-1)
 
     def __repr__(self) -> str:
@@ -56,7 +55,7 @@ class EnsembleFunnel:
     deadband_ms: float
     delta_ms: float
     decay_rate: float
-    player_funnels: Dict[str, List[PlayerState]] = field(default_factory=dict)
+    player_funnels: dict[str, list[PlayerState]] = field(default_factory=dict)
 
     def __repr__(self) -> str:
         return (
@@ -66,8 +65,8 @@ class EnsembleFunnel:
 
 
 def _compute_confidence(
-    inside_devs: List[float],
-    all_devs: List[float],
+    inside_devs: list[float],
+    all_devs: list[float],
 ) -> float:
     """Compute confidence score from deviation lists.
 
@@ -141,7 +140,7 @@ def fit_deadband(
         )
 
     n = len(all_devs)
-    idx = max(0, min(n - 1, int(math.ceil(coverage_target * n)) - 1))
+    idx = max(0, min(n - 1, math.ceil(coverage_target * n) - 1))
     epsilon = abs(sorted(all_devs, key=abs)[idx])
 
     delta = delta_mult * epsilon
@@ -168,10 +167,10 @@ def fit_deadband(
     )
 
 
-def _match_genre(epsilon: float) -> Optional[str]:
+def _match_genre(epsilon: float) -> str | None:
     """Return closest genre based on e ranges and centres."""
     from .genres import GENRE_PROFILES
-    best: Optional[str] = None
+    best: str | None = None
     best_score = float("inf")
     for name, prof in GENRE_PROFILES.items():
         lo, hi = prof.epsilon_range
@@ -191,7 +190,7 @@ def _match_genre(epsilon: float) -> Optional[str]:
 
 def build_funnel(
     timing: GrooveTiming,
-    epsilon_0: Optional[float] = None,
+    epsilon_0: float | None = None,
     decay_rate: float = 0.05,
     delta_mult: float = 2.5,
 ) -> EnsembleFunnel:
@@ -218,9 +217,9 @@ def build_funnel(
     epsilon_0 = epsilon_0 if epsilon_0 is not None else fit.epsilon_ms
     delta = delta_mult * epsilon_0
 
-    funnels: Dict[str, List[PlayerState]] = {}
+    funnels: dict[str, list[PlayerState]] = {}
     for track in timing.tracks:
-        states: List[PlayerState] = []
+        states: list[PlayerState] = []
         for o in track.onsets:
             t = o.beat
             eps_t = epsilon_0 * math.exp(-decay_rate * t)
@@ -248,7 +247,7 @@ def build_funnel(
 
 
 def _compute_variance_collapse(
-    all_devs: List[float],
+    all_devs: list[float],
     epsilon_ms: float,
 ) -> float:
     """Compute variance collapse metric.
@@ -280,7 +279,7 @@ def _compute_variance_collapse(
     return max(0.0, 1.0 - math.sqrt(in_var) / (math.sqrt(raw_var) + 1e-9))
 
 
-def prove_groove_is_deadband(timing: GrooveTiming) -> Dict[str, float]:
+def prove_groove_is_deadband(timing: GrooveTiming) -> dict[str, float]:
     """Return a dictionary of quantitative evidence that groove = deadband.
 
     The proof has three pillars:

@@ -144,7 +144,7 @@
       "genre_match": "Funk"
     }
   },
-  "Hip-Hop": {
+  "Hip-hop": {
     "file": "hip_hop_groove.mid",
     "bpm": 90.00009000009,
     "total_onsets": 152,
@@ -211,7 +211,7 @@
       "genre_match": "Hip-hop"
     }
   },
-  "Edm": {
+  "EDM": {
     "file": "edm_groove.mid",
     "bpm": 128.0,
     "total_onsets": 152,

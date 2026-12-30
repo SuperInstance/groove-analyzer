@@ -23,7 +23,7 @@ from groove_analyzer.microtiming import extract_microtiming
 from groove_analyzer.deadband_groove import fit_deadband, prove_groove_is_deadband
 
 # Analyze any MIDI file
-timing = extract_microtiming("my_performance.mid", grid_division=16)
+timing = extract_microtiming("my_performance.mid", grid_division=4)  # 16th-note grid
 
 # Fit the deadband
 fit = fit_deadband(timing)
@@ -49,7 +49,7 @@ from groove_analyzer.microtiming import extract_microtiming, GrooveTiming, Track
 
 timing = extract_microtiming(
     "drums.mid",
-    grid_division=16,    # 16th-note grid
+    grid_division=4,     # 16th-note grid (4 subdivisions per quarter note)
     pocket_ms=None,      # auto-computed (1.5 × MAD)
 )
 ```

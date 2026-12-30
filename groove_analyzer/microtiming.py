@@ -14,7 +14,6 @@ import math
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
 
 import mido
 
@@ -61,7 +60,7 @@ class OnsetEvent:  # pylint: disable=too-many-instance-attributes
 class TrackTiming:  # pylint: disable=too-many-instance-attributes
     """Timing summary for one track / instrument."""
     track_name: str
-    onsets: List[OnsetEvent] = field(default_factory=list)
+    onsets: list[OnsetEvent] = field(default_factory=list)
     avg_offset_ms: float = 0.0
     std_offset_ms: float = 0.0
     swing_factor: float = 0.0
@@ -83,7 +82,7 @@ class GrooveTiming:  # pylint: disable=too-many-instance-attributes
     bpm: float
     ticks_per_beat: int
     grid_division: int
-    tracks: List[TrackTiming] = field(default_factory=list)
+    tracks: list[TrackTiming] = field(default_factory=list)
     global_avg_offset_ms: float = 0.0
     global_std_offset_ms: float = 0.0
     global_pocket_width_ms: float = 0.0
@@ -96,7 +95,7 @@ class GrooveTiming:  # pylint: disable=too-many-instance-attributes
         )
 
 
-def _build_tempo_map(mid: mido.MidiFile) -> List[Tuple[int, int]]:
+def _build_tempo_map(mid: mido.MidiFile) -> list[tuple[int, int]]:
     """Return list of (absolute_tick, tempo_microseconds) from track 0.
 
     Parameters
@@ -110,7 +109,7 @@ def _build_tempo_map(mid: mido.MidiFile) -> List[Tuple[int, int]]:
         Sorted list of (tick, tempo_in_microseconds) pairs.  Falls back to
         ``[(0, 500_000)]`` (120 BPM) when no *set_tempo* messages exist.
     """
-    tempos: List[Tuple[int, int]] = []
+    tempos: list[tuple[int, int]] = []
     tick = 0
     for msg in mid.tracks[0]:
         tick += msg.time
@@ -123,7 +122,7 @@ def _build_tempo_map(mid: mido.MidiFile) -> List[Tuple[int, int]]:
 
 def _tick_to_seconds(
     tick: int,
-    tempo_map: List[Tuple[int, int]],
+    tempo_map: list[tuple[int, int]],
     ticks_per_beat: int,
 ) -> float:
     """Convert absolute tick count to seconds using the tempo map.
@@ -163,7 +162,9 @@ def _snap_to_grid(beat: float, division: int) -> float:
     beat : float
         Beat position (e.g. 1.37).
     division : int
-        Grid resolution in parts per beat (4 = 16th notes).
+        Grid resolution in subdivisions per quarter note
+        (2 = quarter notes, 4 = 16th notes, 8 = 8th notes,
+        16 = 32nd notes).
 
     Returns
     -------
@@ -192,7 +193,7 @@ def _classify_deviation(deviation_ms: float, pocket_ms: float) -> TimingClass:
     return TimingClass.BEHIND if deviation_ms > 0 else TimingClass.AHEAD
 
 
-def _compute_swing(onsets: List[OnsetEvent], grid_division: int) -> float:
+def _compute_swing(onsets: list[OnsetEvent], grid_division: int) -> float:
     """Estimate swing factor from 8th-note triplet feel.
 
     Swing is measured as the ratio between the long and short 8th-note
@@ -205,8 +206,8 @@ def _compute_swing(onsets: List[OnsetEvent], grid_division: int) -> float:
     # Collect deviations on odd 16th notes (the "ands" of the beat)
     # In 16th-note grid: beat positions 0, 0.25, 0.5, 0.75, ...
     # Odd indices = 0.25, 0.75, ...
-    odd_devs: List[float] = []
-    even_devs: List[float] = []
+    odd_devs: list[float] = []
+    even_devs: list[float] = []
     for o in onsets:
         idx = round(o.beat * grid_division)
         if idx % 2 == 0:
@@ -225,9 +226,9 @@ def _compute_swing(onsets: List[OnsetEvent], grid_division: int) -> float:
 
 def _gather_track_events(
     mid: mido.MidiFile,
-) -> Dict[int, List[Tuple[int, int, int, int, str]]]:
+) -> dict[int, list[tuple[int, int, int, int, str]]]:
     """Collect note-on events per track from a MIDI file."""
-    track_events: Dict[int, List[Tuple[int, int, int, int, str]]] = {}
+    track_events: dict[int, list[tuple[int, int, int, int, str]]] = {}
     for track_idx, track in enumerate(mid.tracks):
         name = f"track_{track_idx}"
         tick = 0
@@ -243,15 +244,15 @@ def _gather_track_events(
 
 
 def _make_onsets(
-    events: List[Tuple[int, int, int, int, str]],
-    tempo_map: List[Tuple[int, int]],
+    events: list[tuple[int, int, int, int, str]],
+    tempo_map: list[tuple[int, int]],
     ticks_per_beat: int,
     grid_division: int,
     bpm: float,
-) -> List[OnsetEvent]:
+) -> list[OnsetEvent]:
     """Create OnsetEvent list from raw MIDI events."""
     name = events[0][4]
-    onsets: List[OnsetEvent] = []
+    onsets: list[OnsetEvent] = []
     for tick, pitch, velocity, channel, _ in events:
         sec = _tick_to_seconds(tick, tempo_map, ticks_per_beat)
         beat = tick / ticks_per_beat
@@ -271,7 +272,7 @@ def _make_onsets(
     return onsets
 
 
-def _compute_pocket_threshold(deviations: List[float]) -> float:
+def _compute_pocket_threshold(deviations: list[float]) -> float:
     """Compute pocket threshold from deviations using MAD."""
     med = float(sorted(deviations)[len(deviations) // 2])
     mad = float(
@@ -281,9 +282,9 @@ def _compute_pocket_threshold(deviations: List[float]) -> float:
 
 
 def _track_statistics(
-    onsets: List[OnsetEvent],
+    onsets: list[OnsetEvent],
     grid_division: int,
-) -> Tuple[float, float, float, float, float, float]:
+) -> tuple[float, float, float, float, float, float]:
     """Return (avg, std, swing, ahead_pct, behind_pct, pocket_pct)."""
     deviations = [o.deviation_ms for o in onsets]
     avg = sum(deviations) / len(deviations) if deviations else 0.0
@@ -306,12 +307,12 @@ def _track_statistics(
 
 
 def _analyse_track(  # pylint: disable=too-many-arguments,too-many-positional-arguments
-    events: List[Tuple[int, int, int, int, str]],
-    tempo_map: List[Tuple[int, int]],
+    events: list[tuple[int, int, int, int, str]],
+    tempo_map: list[tuple[int, int]],
     ticks_per_beat: int,
     grid_division: int,
     bpm: float,
-    pocket_ms: Optional[float],
+    pocket_ms: float | None,
 ) -> TrackTiming:
     """Build a TrackTiming from raw note-on events."""
     onsets = _make_onsets(events, tempo_map, ticks_per_beat, grid_division, bpm)
@@ -344,9 +345,9 @@ def _analyse_track(  # pylint: disable=too-many-arguments,too-many-positional-ar
 
 
 def _global_stats(
-    all_onsets: List[OnsetEvent],
+    all_onsets: list[OnsetEvent],
     grid_division: int,
-) -> Tuple[float, float, float, float]:
+) -> tuple[float, float, float, float]:
     """Return (avg, std, pocket, swing) for all onsets."""
     if not all_onsets:
         return 0.0, 0.0, 0.0, 0.0
@@ -366,16 +367,16 @@ def _global_stats(
 
 
 def _build_tracks(  # pylint: disable=too-many-arguments,too-many-positional-arguments
-    track_events: Dict[int, List[Tuple[int, int, int, int, str]]],
-    tempo_map: List[Tuple[int, int]],
+    track_events: dict[int, list[tuple[int, int, int, int, str]]],
+    tempo_map: list[tuple[int, int]],
     tpb: int,
     grid_division: int,
     bpm: float,
-    pocket_ms: Optional[float],
-) -> Tuple[List[TrackTiming], List[OnsetEvent]]:
+    pocket_ms: float | None,
+) -> tuple[list[TrackTiming], list[OnsetEvent]]:
     """Analyse all tracks and return (tracks, all_onsets)."""
-    tracks: List[TrackTiming] = []
-    all_onsets: List[OnsetEvent] = []
+    tracks: list[TrackTiming] = []
+    all_onsets: list[OnsetEvent] = []
     for events in track_events.values():
         if not events:
             continue
@@ -388,7 +389,7 @@ def _build_tracks(  # pylint: disable=too-many-arguments,too-many-positional-arg
 def extract_microtiming(
     path: Path | str,
     grid_division: int = 4,
-    pocket_ms: Optional[float] = None,
+    pocket_ms: float | None = None,
 ) -> GrooveTiming:
     """Analyse microtiming in a MIDI file.
 
@@ -397,7 +398,14 @@ def extract_microtiming(
     path : Path or str
         Path to the MIDI file.
     grid_division : int
-        Grid resolution in parts per beat (4 = quarter, 8 = 8th, 16 = 16th).
+        Grid resolution in subdivisions per quarter note
+        (2 = quarter notes, 4 = 16th notes, 8 = 8th notes,
+        16 = 32nd notes).
+
+        The grid must not be finer than the groove's own timing spread:
+        a deviation larger than half the grid spacing is snapped to the
+        neighbouring grid line, so the measured deviation folds back
+        into a narrow band and the fitted deadband is compressed.
     pocket_ms : float, optional
         Threshold in ms for the "pocket" classification.  If None, computed
         from the data as 1.5 x median absolute deviation.

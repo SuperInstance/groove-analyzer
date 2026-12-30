@@ -9,7 +9,6 @@ Points: actual onsets (colour = instrument)
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, Optional
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -79,9 +78,9 @@ def _add_funnel_annotation(ax: plt.Axes, timing: GrooveTiming) -> None:
 
 def plot_deadband_funnel(
     timing: GrooveTiming,
-    funnel: Optional[EnsembleFunnel] = None,
+    funnel: EnsembleFunnel | None = None,
     title: str = "Groove = Deadband Funnel",
-    save_path: Optional[Path | str] = None,
+    save_path: Path | str | None = None,
     figsize: tuple[int, int] = (12, 6),
 ) -> plt.Figure:
     """Plot the microtiming data with the deadband funnel overlay.
@@ -214,8 +213,8 @@ def _plot_single_comparison(
 
 
 def plot_groove_comparison(
-    timings: Dict[str, GrooveTiming],
-    save_path: Optional[Path | str] = None,
+    timings: dict[str, GrooveTiming],
+    save_path: Path | str | None = None,
     figsize: tuple[int, int] = (14, 8),
 ) -> plt.Figure:
     """Plot a grid of deadband funnel plots for multiple files / genres."""

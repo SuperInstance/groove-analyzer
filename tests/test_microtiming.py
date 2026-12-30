@@ -5,14 +5,22 @@ from pathlib import Path
 import mido
 import pytest
 
+from groove_analyzer.deadband_groove import (
+    build_funnel,
+    fit_deadband,
+    prove_groove_is_deadband,
+)
+from groove_analyzer.genres import (
+    GENRE_PROFILES,
+    generate_all_genre_examples,
+    synthesize_groove,
+)
 from groove_analyzer.microtiming import (
     TimingClass,
-    extract_microtiming,
-    _snap_to_grid,
     _classify_deviation,
+    _snap_to_grid,
+    extract_microtiming,
 )
-from groove_analyzer.genres import synthesize_groove, GENRE_PROFILES, generate_all_genre_examples
-from groove_analyzer.deadband_groove import fit_deadband, build_funnel, prove_groove_is_deadband
 
 
 @pytest.fixture

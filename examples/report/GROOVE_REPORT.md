@@ -59,7 +59,7 @@ This report demonstrates that **musical groove is isomorphic to a deadband funne
 | HiHat | 64 | 2.79 | 10.46 | 0.00 | 62.5% |
 | Bass | 40 | 1.61 | 10.81 | 0.00 | 57.5% |
 
-### Hip-Hop
+### Hip-hop
 
 - **File:** `hip_hop_groove.mid`
 - **BPM:** 90.0
@@ -81,7 +81,7 @@ This report demonstrates that **musical groove is isomorphic to a deadband funne
 | HiHat | 64 | 3.99 | 13.96 | 0.00 | 65.6% |
 | Bass | 40 | 2.33 | 14.37 | 0.00 | 57.5% |
 
-### Edm
+### EDM
 
 - **File:** `edm_groove.mid`
 - **BPM:** 128.0
@@ -135,8 +135,8 @@ Three quantitative pillars show groove = deadband:
 
 - **Jazz:** coverage=0.957, variance_collapse=0.045, genre_coherence=0.972
 - **Funk:** coverage=0.901, variance_collapse=0.230, genre_coherence=0.889
-- **Hip-Hop:** coverage=0.901, variance_collapse=0.230, genre_coherence=0.852
-- **Edm:** coverage=1.000, variance_collapse=0.000, genre_coherence=0.995
+- **Hip-hop:** coverage=0.901, variance_collapse=0.230, genre_coherence=0.852
+- **EDM:** coverage=1.000, variance_collapse=0.000, genre_coherence=0.995
 - **Latin:** coverage=0.924, variance_collapse=0.085, genre_coherence=0.970
 
 ## Visualisations
@@ -144,8 +144,8 @@ Three quantitative pillars show groove = deadband:
 - Genre comparison: `genre_comparison.png`
 - Jazz funnel: `jazz_funnel.png`
 - Funk funnel: `funk_funnel.png`
-- Hip-Hop funnel: `hip_hop_funnel.png`
-- Edm funnel: `edm_funnel.png`
+- Hip-hop funnel: `hip_hop_funnel.png`
+- EDM funnel: `edm_funnel.png`
 - Latin funnel: `latin_funnel.png`
 
 ---

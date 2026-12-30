@@ -2,30 +2,30 @@
 
 __version__ = "0.2.0"
 
+from .deadband_groove import (
+    DeadbandFit,
+    EnsembleFunnel,
+    PlayerState,
+    build_funnel,
+    fit_deadband,
+    prove_groove_is_deadband,
+)
 from .exceptions import (
     GrooveAnalysisError,
     InvalidGrooveError,
 )
+from .genres import (
+    GENRE_PROFILES,
+    GenreProfile,
+    generate_all_genre_examples,
+    synthesize_groove,
+)
 from .microtiming import (
-    extract_microtiming,
     GrooveTiming,
-    TrackTiming,
     OnsetEvent,
     TimingClass,
-)
-from .deadband_groove import (
-    fit_deadband,
-    build_funnel,
-    prove_groove_is_deadband,
-    DeadbandFit,
-    EnsembleFunnel,
-    PlayerState,
-)
-from .genres import (
-    GenreProfile,
-    GENRE_PROFILES,
-    synthesize_groove,
-    generate_all_genre_examples,
+    TrackTiming,
+    extract_microtiming,
 )
 from .visualize import (
     plot_deadband_funnel,
@@ -33,28 +33,28 @@ from .visualize import (
 )
 
 __all__ = [
-    # Exceptions
-    "GrooveAnalysisError",
-    "InvalidGrooveError",
-    # Microtiming
-    "extract_microtiming",
-    "GrooveTiming",
-    "TrackTiming",
-    "OnsetEvent",
-    "TimingClass",
-    # Deadband
-    "fit_deadband",
-    "build_funnel",
-    "prove_groove_is_deadband",
+    "GENRE_PROFILES",
     "DeadbandFit",
     "EnsembleFunnel",
-    "PlayerState",
     # Genres
     "GenreProfile",
-    "GENRE_PROFILES",
-    "synthesize_groove",
+    # Exceptions
+    "GrooveAnalysisError",
+    "GrooveTiming",
+    "InvalidGrooveError",
+    "OnsetEvent",
+    "PlayerState",
+    "TimingClass",
+    "TrackTiming",
+    "build_funnel",
+    # Microtiming
+    "extract_microtiming",
+    # Deadband
+    "fit_deadband",
     "generate_all_genre_examples",
     # Visualize
     "plot_deadband_funnel",
     "plot_groove_comparison",
+    "prove_groove_is_deadband",
+    "synthesize_groove",
 ]

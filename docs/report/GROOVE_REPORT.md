@@ -19,111 +19,111 @@ This report demonstrates that **musical groove is isomorphic to a deadband funne
 - **File:** `jazz_groove.mid`
 - **BPM:** 120.0
 - **Onsets:** 208
-- **Fitted ε:** 14.58 ms
-- **Fitted δ:** 36.46 ms
-- **Coverage:** 90.9%
+- **Fitted ε:** 39.58 ms
+- **Fitted δ:** 98.96 ms
+- **Coverage:** 95.7%
 - **Anomaly rate:** 0.0%
-- **Genre match:** Funk
-- **Variance collapse:** 0.062
+- **Genre match:** Jazz
+- **Variance collapse:** 0.045
 - **Genre coherence:** 0.972
 
 **Track breakdown:**
 
 | Track | Onsets | Avg offset (ms) | Std (ms) | Swing | Pocket % |
 |-------|--------|-----------------|----------|-------|----------|
-| Ride | 64 | 2.07 | 9.84 | 0.00 | 78.1% |
-| HiHat | 64 | 2.33 | 9.90 | 0.00 | 31.2% |
-| Snare | 16 | 5.53 | 8.10 | 0.00 | 31.2% |
-| Kick | 24 | 5.43 | 8.74 | 0.00 | 33.3% |
-| Bass | 40 | -0.62 | 10.07 | 0.00 | 87.5% |
+| Ride | 64 | -2.73 | 22.99 | 0.00 | 68.8% |
+| HiHat | 64 | -3.69 | 23.67 | 0.00 | 75.0% |
+| Snare | 16 | -3.26 | 25.64 | 0.00 | 81.2% |
+| Kick | 24 | 8.29 | 21.70 | 0.00 | 54.2% |
+| Bass | 40 | 0.10 | 19.49 | 0.02 | 72.5% |
 
 ### Funk
 
 - **File:** `funk_groove.mid`
 - **BPM:** 105.0
 - **Onsets:** 152
-- **Fitted ε:** 9.52 ms
-- **Fitted δ:** 23.81 ms
-- **Coverage:** 90.8%
+- **Fitted ε:** 16.67 ms
+- **Fitted δ:** 41.67 ms
+- **Coverage:** 90.1%
 - **Anomaly rate:** 0.0%
 - **Genre match:** Funk
-- **Variance collapse:** 0.522
-- **Genre coherence:** 0.635
+- **Variance collapse:** 0.230
+- **Genre coherence:** 0.889
 
 **Track breakdown:**
 
 | Track | Onsets | Avg offset (ms) | Std (ms) | Swing | Pocket % |
 |-------|--------|-----------------|----------|-------|----------|
-| Kick | 32 | 5.17 | 1.99 | 0.00 | 6.2% |
-| Snare | 16 | 5.43 | 2.02 | 0.00 | 6.2% |
-| HiHat | 64 | 5.43 | 2.85 | 0.00 | 10.9% |
-| Bass | 40 | 2.56 | 8.22 | 0.00 | 22.5% |
+| Kick | 32 | 1.60 | 7.17 | 0.00 | 46.9% |
+| Snare | 16 | 2.83 | 7.09 | 0.00 | 62.5% |
+| HiHat | 64 | 2.79 | 10.46 | 0.00 | 62.5% |
+| Bass | 40 | 1.61 | 10.81 | 0.00 | 57.5% |
 
-### Hip-Hop
+### Hip-hop
 
 - **File:** `hip_hop_groove.mid`
 - **BPM:** 90.0
 - **Onsets:** 152
-- **Fitted ε:** 11.11 ms
-- **Fitted δ:** 27.78 ms
-- **Coverage:** 92.1%
+- **Fitted ε:** 22.22 ms
+- **Fitted δ:** 55.56 ms
+- **Coverage:** 90.1%
 - **Anomaly rate:** 0.0%
-- **Genre match:** Funk
-- **Variance collapse:** 0.141
-- **Genre coherence:** 0.741
+- **Genre match:** Hip-hop
+- **Variance collapse:** 0.230
+- **Genre coherence:** 0.852
 
 **Track breakdown:**
 
 | Track | Onsets | Avg offset (ms) | Std (ms) | Swing | Pocket % |
 |-------|--------|-----------------|----------|-------|----------|
-| Kick | 32 | 8.07 | 1.98 | 0.00 | 3.1% |
-| Snare | 16 | 8.33 | 2.08 | 0.00 | 0.0% |
-| HiHat | 64 | 8.38 | 2.90 | 0.00 | 1.6% |
-| Bass | 40 | 7.67 | 3.21 | 0.00 | 5.0% |
+| Kick | 32 | 2.43 | 9.40 | 0.00 | 62.5% |
+| Snare | 16 | 4.25 | 9.86 | 0.00 | 62.5% |
+| HiHat | 64 | 3.99 | 13.96 | 0.00 | 65.6% |
+| Bass | 40 | 2.33 | 14.37 | 0.00 | 57.5% |
 
-### Edm
+### EDM
 
 - **File:** `edm_groove.mid`
 - **BPM:** 128.0
 - **Onsets:** 152
-- **Fitted ε:** 7.81 ms
-- **Fitted δ:** 19.53 ms
-- **Coverage:** 94.7%
+- **Fitted ε:** 2.93 ms
+- **Fitted δ:** 7.32 ms
+- **Coverage:** 100.0%
 - **Anomaly rate:** 0.0%
 - **Genre match:** EDM
-- **Variance collapse:** 0.046
-- **Genre coherence:** 0.679
+- **Variance collapse:** 0.000
+- **Genre coherence:** 0.995
 
 **Track breakdown:**
 
 | Track | Onsets | Avg offset (ms) | Std (ms) | Swing | Pocket % |
 |-------|--------|-----------------|----------|-------|----------|
-| Kick | 32 | 3.48 | 3.26 | 0.00 | 56.2% |
-| Snare | 16 | -0.43 | 3.14 | 0.00 | 81.2% |
-| HiHat | 64 | 2.82 | 3.25 | 0.00 | 59.4% |
-| Bass | 40 | 3.66 | 3.02 | 0.00 | 55.0% |
+| Kick | 32 | -0.31 | 1.87 | 0.00 | 90.6% |
+| Snare | 16 | 0.31 | 2.03 | 0.00 | 81.2% |
+| HiHat | 64 | -0.14 | 1.99 | 0.00 | 85.9% |
+| Bass | 40 | 0.22 | 2.03 | 0.00 | 82.5% |
 
 ### Latin
 
 - **File:** `latin_groove.mid`
 - **BPM:** 110.0
 - **Onsets:** 144
-- **Fitted ε:** 15.91 ms
-- **Fitted δ:** 39.77 ms
-- **Coverage:** 91.0%
+- **Fitted ε:** 29.55 ms
+- **Fitted δ:** 73.86 ms
+- **Coverage:** 92.4%
 - **Anomaly rate:** 0.0%
-- **Genre match:** Funk
-- **Variance collapse:** 0.058
-- **Genre coherence:** 0.939
+- **Genre match:** Latin
+- **Variance collapse:** 0.085
+- **Genre coherence:** 0.970
 
 **Track breakdown:**
 
 | Track | Onsets | Avg offset (ms) | Std (ms) | Swing | Pocket % |
 |-------|--------|-----------------|----------|-------|----------|
-| Conga | 40 | -1.05 | 10.54 | 0.00 | 92.5% |
-| Clave | 40 | 4.69 | 9.63 | 0.00 | 52.5% |
-| Timbales | 32 | 4.37 | 10.18 | 0.00 | 46.9% |
-| Bass | 32 | 1.10 | 10.93 | 0.00 | 62.5% |
+| Conga | 40 | -2.02 | 17.48 | 0.00 | 75.0% |
+| Clave | 40 | -2.27 | 16.61 | 0.36 | 65.0% |
+| Timbales | 32 | -1.28 | 17.45 | 0.00 | 75.0% |
+| Bass | 32 | -0.82 | 18.56 | 0.25 | 84.4% |
 
 ## Proof Summary
 
@@ -133,19 +133,19 @@ Three quantitative pillars show groove = deadband:
 2. **Variance collapse:** Inside ε, timing variance is much smaller than raw variance.
 3. **Genre coherence:** Different genres map to different ε ranges with high fidelity.
 
-- **Jazz:** coverage=0.909, variance_collapse=0.062, genre_coherence=0.972
-- **Funk:** coverage=0.908, variance_collapse=0.522, genre_coherence=0.635
-- **Hip-Hop:** coverage=0.921, variance_collapse=0.141, genre_coherence=0.741
-- **Edm:** coverage=0.947, variance_collapse=0.046, genre_coherence=0.679
-- **Latin:** coverage=0.910, variance_collapse=0.058, genre_coherence=0.939
+- **Jazz:** coverage=0.957, variance_collapse=0.045, genre_coherence=0.972
+- **Funk:** coverage=0.901, variance_collapse=0.230, genre_coherence=0.889
+- **Hip-hop:** coverage=0.901, variance_collapse=0.230, genre_coherence=0.852
+- **EDM:** coverage=1.000, variance_collapse=0.000, genre_coherence=0.995
+- **Latin:** coverage=0.924, variance_collapse=0.085, genre_coherence=0.970
 
 ## Visualisations
 
 - Genre comparison: `genre_comparison.png`
 - Jazz funnel: `jazz_funnel.png`
 - Funk funnel: `funk_funnel.png`
-- Hip-Hop funnel: `hip_hop_funnel.png`
-- Edm funnel: `edm_funnel.png`
+- Hip-hop funnel: `hip_hop_funnel.png`
+- EDM funnel: `edm_funnel.png`
 - Latin funnel: `latin_funnel.png`
 
 ---
