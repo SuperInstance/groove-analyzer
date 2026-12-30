@@ -26,7 +26,7 @@ from groove_analyzer.microtiming import extract_microtiming
 
 timing = extract_microtiming(
     "drums.mid",
-    grid_division=16,    # 16th-note grid (4 = quarter, 8 = 8th, 16 = 16th)
+    grid_division=4,     # 16th-note grid (4 = 16th, 8 = 8th, 16 = 32nd)
     pocket_ms=None,      # auto-computed from data (1.5 × median absolute deviation)
 )
 ```
@@ -359,7 +359,7 @@ This produces a grid of funnel plots (up to 3 columns), each with its own deadba
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `path` | `Path \| str` | required | Path to MIDI file |
-| `grid_division` | `int` | 16 | Grid resolution: 4=quarter, 8=8th, 16=16th |
+| `grid_division` | `int` | 4 | Grid resolution in subdivisions per quarter note: 4=16th, 8=8th, 16=32nd |
 | `pocket_ms` | `float \| None` | None | Pocket threshold in ms. Auto=1.5×MAD |
 
 ### fit_deadband
@@ -534,7 +534,7 @@ The MIDI file may have very loose timing or be poorly quantized. Try:
 
 1. Increase `coverage_target` to 0.95 or higher.
 2. Increase `delta_mult` to give more room before anomaly classification.
-3. Use a coarser `grid_division` (8 instead of 16).
+3. Use a coarser `grid_division` (2 instead of 4).
 
 ### Genre match seems wrong
 
@@ -543,7 +543,7 @@ Genre matching is based purely on ε proximity to genre centers. A file with ε=
 ### Swing factor is always 0
 
 Swing detection requires:
-- 16th-note grid (`grid_division=16`)
+- 16th-note grid (`grid_division=4`)
 - Enough off-beat (odd 16th) events
 - A perceptible difference between odd and even 16th timing
 

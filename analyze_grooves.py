@@ -26,10 +26,18 @@ def main() -> None:
     print("\n[2/4] Analysing microtiming & deadband fits...")
     results = {}
     timings = {}
+    # Map generated filenames back to the canonical genre names held in
+    # GENRE_PROFILES.  Deriving the label with str.title() would mangle
+    # "Hip-hop" -> "Hip-Hop" and "EDM" -> "Edm", so the report keys would
+    # no longer match the genre profile names.
+    canonical = {
+        name.lower().replace("-", "_"): name for name in GENRE_PROFILES
+    }
+
     for p in paths:
-        genre = p.stem.replace("_groove", "").replace("_", "-").title()
-        if genre == "Hip_Hop":
-            genre = "Hip-hop"
+        genre = canonical.get(
+            p.stem.replace("_groove", "").lower(), p.stem
+        )
         gt = extract_microtiming(p)
         fit = fit_deadband(gt)
         build_funnel(gt)

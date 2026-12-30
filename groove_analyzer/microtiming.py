@@ -163,7 +163,9 @@ def _snap_to_grid(beat: float, division: int) -> float:
     beat : float
         Beat position (e.g. 1.37).
     division : int
-        Grid resolution in parts per beat (4 = 16th notes).
+        Grid resolution in subdivisions per quarter note
+        (2 = quarter notes, 4 = 16th notes, 8 = 8th notes,
+        16 = 32nd notes).
 
     Returns
     -------
@@ -397,7 +399,14 @@ def extract_microtiming(
     path : Path or str
         Path to the MIDI file.
     grid_division : int
-        Grid resolution in parts per beat (4 = quarter, 8 = 8th, 16 = 16th).
+        Grid resolution in subdivisions per quarter note
+        (2 = quarter notes, 4 = 16th notes, 8 = 8th notes,
+        16 = 32nd notes).
+
+        The grid must not be finer than the groove's own timing spread:
+        a deviation larger than half the grid spacing is snapped to the
+        neighbouring grid line, so the measured deviation folds back
+        into a narrow band and the fitted deadband is compressed.
     pocket_ms : float, optional
         Threshold in ms for the "pocket" classification.  If None, computed
         from the data as 1.5 x median absolute deviation.

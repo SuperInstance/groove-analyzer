@@ -30,7 +30,10 @@ def main() -> int:
         return 1
 
     print(f"Loading:   {midi_path}")
-    timing = extract_microtiming(midi_path, grid_division=16)
+    # 16th-note grid (grid_division=4, the library default).  A finer
+    # grid aliases deviations larger than half the grid spacing, which
+    # compresses the fitted deadband and collapses the genre match.
+    timing = extract_microtiming(midi_path)
 
     genre = midi_path.stem.replace("_groove", "").replace("_", " ").title()
     title = f"{genre} — Groove = Deadband Funnel"
